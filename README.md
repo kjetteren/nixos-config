@@ -16,7 +16,7 @@ A modular, Flake-powered NixOS configuration featuring Secure Boot (Lanzaboote),
     * **Clipboard**: `cliphist` history with a caelestia-styled rofi picker on Super+V.
     * **File Manager**: **Thunar** with archive support, thumbnails, and `gvfs`.
 * **NVIDIA**: Open kernel module with Prime offload (desktop on the AMD iGPU, NVIDIA dGPU on demand via `nvidia-offload`), fine-grained power management, Dynamic Boost, and VA-API hardware decode.
-* **Gaming**: **Steam** with Proton-GE, `protontricks`, and a Gamescope session; the **Epic Games Launcher** from [epic-games-launcher-flake](https://github.com/kjetteren/epic-games-launcher-flake); **Sober** (Roblox) as a Flatpak via `nix-flatpak`, offloaded to the NVIDIA dGPU; Xbox controller drivers (`xone`, `xpadneo`).
+* **Gaming**: **Steam** with Proton-GE and `protontricks`, plus a **Console Mode** login session that runs Steam's Deck UI in gamescope (see [below](#-console-mode)); the **Epic Games Launcher** from [epic-games-launcher-flake](https://github.com/kjetteren/epic-games-launcher-flake); **Sober** (Roblox) as a Flatpak via `nix-flatpak`, offloaded to the NVIDIA dGPU; Xbox controller drivers (`xone`, `xpadneo`).
 * **Android**: **Waydroid** (nftables backend) with `waydroid_script` and `waydroid-helper`, plus an Azur Lane launcher with waydroid-helper's Key Mapper (see [below](#-waydroid--azur-lane)).
 * **Shell Environment**: **Zsh** with Powerlevel10k, syntax highlighting, and modern CLI tools (`eza`, `bat`, `fzf`).
 * **Development**: **Zed** with `nixd` (formatting with `nixfmt`), `rust-analyzer`, `clangd`, `pyright`, and `taplo`, plus Claude Code as an agent via `claude-agent-acp`; **LazyVim** via `lazyvim-nix`; `direnv` + `nix-direnv` for per-project shells.
@@ -37,7 +37,7 @@ A modular, Flake-powered NixOS configuration featuring Secure Boot (Lanzaboote),
 │   ├── boot.nix                # Lanzaboote, CachyOS kernel, Plymouth, and LUKS
 │   ├── claude.nix              # Claude Desktop with Cowork (KVM + vhost_vsock)
 │   ├── desktop.nix             # Hyprland, Thunar, PipeWire, Bluetooth, gphoto2, and fonts
-│   ├── gaming.nix              # Steam, Gamescope, Epic Games Launcher, and controller drivers
+│   ├── gaming.nix              # Steam, Console Mode session, Epic Games Launcher, and controller drivers
 │   ├── nix.nix                 # Nix settings, binary caches, and GC
 │   ├── nvidia.nix              # NVIDIA driver, Prime offload, and Dynamic Boost
 │   ├── obs.nix                 # OBS Studio with CUDA support
@@ -111,6 +111,17 @@ First-time setup:
 3. If Android asks to allow USB debugging on the first launch, tick **Always allow** and press **Allow**.
 
 The window size, scale, and refresh rate come from the `cage` section of `~/.config/waydroid-helper/config.json` (default 1920×1080 at 60 Hz).
+
+## 🎮 Console Mode
+
+Pick **Console Mode** from the session menu on the login screen to start Steam's Deck UI full screen in gamescope instead of Hyprland:
+
+* gamescope runs on the AMD iGPU, which drives the displays, while Steam and its games render on the NVIDIA dGPU.
+* An external display takes over from the laptop panel whenever one is plugged in.
+* The performance overlay is in Steam's Quick Access menu.
+* **Power › Switch to Desktop** closes Steam and goes back to the login screen, with Hyprland preselected.
+
+Steam starts with `-steamos3`, which makes Switch to Desktop work but also switches Steam to its Steam Deck client build, so the first Steam start after moving between Console Mode and Hyprland may install a client update.
 
 ## 🧹 Maintenance
 
