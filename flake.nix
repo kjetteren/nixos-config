@@ -34,8 +34,8 @@
       url = "github:Hy4ri/artcraft-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    claude-desktop-nix-flake = {
-      url = "github:poeck/claude-desktop-nix-flake";
+    claude-desktop = {
+      url = "github:danielbodart/claude-desktop";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     epic-games-launcher = {
