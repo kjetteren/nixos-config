@@ -1,11 +1,29 @@
-{ pkgs, inputs, ... }: {
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
+let
+  cursor = config.home-manager.users.kjetteren.home.pointerCursor;
+in
+{
   imports = [ inputs.silentSDDM.nixosModules.default ];
 
-  services.displayManager.sddm = {
-    enable = true;
-    extraPackages = [ pkgs.kdePackages.qtvirtualkeyboard ];
-    settings.General.InputMethod = "qtvirtualkeyboard";
-    wayland.enable = true;
+  environment.systemPackages = [ cursor.package ];
+  services.displayManager = {
+    defaultSession = "hyprland-uwsm";
+    sddm = {
+      enable = true;
+      extraPackages = [ pkgs.kdePackages.qtvirtualkeyboard ];
+      settings.General.InputMethod = "qtvirtualkeyboard";
+      settings.Users.RememberLastSession = false;
+      settings.Theme = {
+        CursorTheme = cursor.name;
+        CursorSize = cursor.size;
+      };
+      wayland.enable = true;
+    };
   };
 
   programs.silentSDDM = {

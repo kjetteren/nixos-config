@@ -41,7 +41,7 @@ A modular, Flake-powered NixOS configuration featuring Secure Boot (Lanzaboote),
 │   ├── nix.nix                 # Nix settings, binary caches, and GC
 │   ├── nvidia.nix              # NVIDIA driver, Prime offload, and Dynamic Boost
 │   ├── obs.nix                 # OBS Studio with CUDA support
-│   ├── sddm.nix                # SilentSDDM greeter setup
+│   ├── sddm.nix                # SilentSDDM greeter, with your cursor and Hyprland preselected
 │   ├── user.nix                # User account, Home Manager link, and programs
 │   ├── waydroid.nix            # Waydroid (nftables) and waydroid_script
 │   └── waydroid-keymapper.nix  # waydroid-helper with Key Mapper, and the Azur Lane launcher
