@@ -53,6 +53,7 @@
     mangohud
     prismlauncher
     flycast
+    dolphin-emu
 
     # iOS
     ifuse
@@ -101,4 +102,15 @@
       '';
     })
   ];
+
+  xdg.desktopEntries.dolphin-emu-nvidia = {
+    name = "Dolphin Emulator (NVIDIA)";
+    genericName = "Wii/GameCube Emulator";
+    exec = "nvidia-offload dolphin-emu";
+    icon = "dolphin-emu";
+    categories = [
+      "Game"
+      "Emulator"
+    ];
+  };
 }
