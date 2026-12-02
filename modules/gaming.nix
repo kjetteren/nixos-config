@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }:
 let
@@ -58,8 +57,7 @@ let
       });
 in
 {
-  imports = [ inputs.epic-games-launcher.nixosModules.default ];
-  programs.epic-games-launcher.enable = true;
+  environment.systemPackages = [ pkgs.epic-games-launcher ];
   programs.steam = {
     enable = true;
     protontricks.enable = true;

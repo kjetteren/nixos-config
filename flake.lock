@@ -123,26 +123,6 @@
         "type": "github"
       }
     },
-    "epic-games-launcher": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796055161,
-        "narHash": "sha256-ojw1xdmPzfoQtmzaYTDRWDx1vU2E1vQnqlwp7a9/+14=",
-        "owner": "kjetteren",
-        "repo": "epic-games-launcher-flake",
-        "rev": "7736fa4ab20b66a0054f11d178960bde5a4a62a2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "kjetteren",
-        "repo": "epic-games-launcher-flake",
-        "type": "github"
-      }
-    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -428,7 +408,6 @@
         "caelestia-shell": "caelestia-shell",
         "cage-waydroid": "cage-waydroid",
         "claude-desktop": "claude-desktop",
-        "epic-games-launcher": "epic-games-launcher",
         "home-manager": "home-manager",
         "lanzaboote": "lanzaboote",
         "lazyvim": "lazyvim",

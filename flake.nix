@@ -38,10 +38,6 @@
       url = "github:danielbodart/claude-desktop";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    epic-games-launcher = {
-      url = "github:kjetteren/epic-games-launcher-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     waydroid-script = {
       url = "github:casualsnek/waydroid_script";
       inputs.nixpkgs.follows = "nixpkgs";
