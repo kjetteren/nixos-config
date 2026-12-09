@@ -35,7 +35,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     claude-desktop = {
-      url = "github:danielbodart/claude-desktop";
+      url = "github:AlexeyMatskevich/claude-desktop";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     waydroid-script = {

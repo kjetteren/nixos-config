@@ -95,15 +95,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1796007611,
-        "narHash": "sha256-GJ685XFz40rRP0xls9UYQIxnv78fei46i8A/+V2/uKQ=",
-        "owner": "danielbodart",
+        "lastModified": 1796612078,
+        "narHash": "sha256-ddkoU51Owr7EhdnwxB2B+DqJ73hVNQ969e5MRJjvEVY=",
+        "owner": "AlexeyMatskevich",
         "repo": "claude-desktop",
-        "rev": "96b3b265647057f3919481a7212955acfd3b49d0",
+        "rev": "d89bd22135895bc6de10c12ea141f1588956b0b0",
         "type": "github"
       },
       "original": {
-        "owner": "danielbodart",
+        "owner": "AlexeyMatskevich",
         "repo": "claude-desktop",
         "type": "github"
       }
