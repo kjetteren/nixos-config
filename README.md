@@ -12,7 +12,7 @@ A modular, Flake-powered NixOS configuration featuring Secure Boot (Lanzaboote),
     * **LUKS**: Full disk encryption with TPM2 + PIN sealing via `systemd-cryptenroll`.
     * **1Password**: System-wide integration with SSH agent and Git commit signing.
 * **Desktop Environment**: **Hyprland** on Wayland via UWSM, with [caelestia-dots](https://github.com/caelestia-dots/shell) (Quickshell + Material You) and a customized **SilentSDDM** theme.
-    * **caelestia**: Patched (`caelestia-relock-on-start.patch`) to take the session lock back if the shell restarts while the session is locked; apps launched from it keep running across shell restarts and their tray icons re-register.
+    * **caelestia**: Takes the session lock back if the shell restarts while the session is locked; apps launched from it keep running across shell restarts and their tray icons re-register.
     * **Clipboard**: `cliphist` history with a caelestia-styled rofi picker on Super+V.
     * **File Manager**: **Thunar** with archive support, thumbnails, and `gvfs`.
 * **NVIDIA**: Open kernel module with Prime offload (desktop on the AMD iGPU, NVIDIA dGPU on demand via `nvidia-offload`), fine-grained power management, Dynamic Boost, and VA-API hardware decode.
@@ -56,7 +56,6 @@ A modular, Flake-powered NixOS configuration featuring Secure Boot (Lanzaboote),
         ├── theme.nix           # GTK theme and cursor configuration
         ├── thunar.nix          # Thunar preferences
         ├── zed.nix             # Zed editor settings and language servers
-        ├── caelestia-relock-on-start.patch
         ├── p10k.zsh            # Powerlevel10k theme configuration
         └── icon.png            # User profile picture
 ```
