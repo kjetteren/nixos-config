@@ -19,7 +19,6 @@
     unzip
     wget
     wl-clipboard
-    zsh-powerlevel10k
 
     # Media
     mpv

@@ -1,0 +1,207 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json
+version: 4
+
+blocks:
+  # Line 1, left
+  - type: prompt
+    alignment: left
+    newline: true
+    trailing_diamond: "▓▒░"
+    segments:
+      - type: text
+        style: plain
+        foreground: "244"
+        template: "╭─"
+
+      - type: os
+        style: diamond
+        leading_diamond: "\uE0B6"
+        trailing_diamond: "\uE0B0"
+        background: "7"
+        foreground: "232"
+        template: " {{ .Icon }}  "
+
+      - type: path
+        style: diamond
+        trailing_diamond: "\uE0B0"
+        background: "4"
+        foreground: "254"
+        templates_logic: join
+        templates:
+          # lock: read-only, house: ~, open folder: below ~, cog: /etc, folder: the rest
+          - " {{ if not .Writable }}\uF023 {{ else if eq .PWD \"~\" }}\uF015  {{ else if hasPrefix \"~\" .PWD }}\uF07C  {{ else if matchP \"^/etc(/|$)\" .PWD }}\uF013  {{ else }}\uF115  {{ end }}"
+          - "{{ if eq .PWD \"/\" }}/ {{ else }}{{ if hasPrefix \"/\" .PWD }}/{{ end }}{{ .Format .PWD }} {{ end }}"
+        options:
+          left_format: "<255><b>%s</b></>"
+          right_format: "<255><b>%s</b></>"
+          gitdir_format: "<255><b>%s</b></>"
+          style: powerlevel
+          # Fits the path to the window (POSH_COLUMNS, set in shell.nix): $used is roughly
+          # what the rest of the line takes. The markup of gitdir_format counts as 15
+          # columns of path, so those are added back.
+          max_width: >-
+            {{ $used := 48 }}{{ $markup := 0 -}}
+            {{ if .Code }}{{ $used = add $used 4 }}{{ end -}}
+            {{ if .Segments.Contains "Duration" }}{{ $used = add $used 14 }}{{ end -}}
+            {{ if .Jobs }}{{ $used = add $used 5 }}{{ end -}}
+            {{ if .Env.DIRENV_DIR }}{{ $used = add $used 4 }}{{ end -}}
+            {{ if .Env.VIRTUAL_ENV }}{{ $used = add $used 14 }}{{ end -}}
+            {{ if .Env.IN_NIX_SHELL }}{{ $used = add $used 12 }}{{ end -}}
+            {{ if .Segments.Contains "Git" }}{{ with .Segments.Git -}}
+            {{ $markup = 15 }}{{ $used = add $used 11 (min 32 (len .Ref)) -}}
+            {{ range list .Behind .Ahead .StashCount .Working.Untracked (add .Staging.Added .Staging.Modified .Staging.Deleted) (add .Working.Added .Working.Modified .Working.Deleted) -}}
+            {{ if . }}{{ $used = add $used 2 (len (toString .)) }}{{ end -}}
+            {{ end }}{{ end }}{{ end -}}
+            {{ add $markup (max 1 (min 80 (sub (.Env.POSH_COLUMNS | default "999" | atoi) $used))) }}
+
+      - type: git
+        style: diamond
+        trailing_diamond: "\uE0B0"
+        # green, or yellow with staged or unstaged changes
+        background: "2"
+        background_templates:
+          - "{{ if add .Staging.Added .Staging.Modified .Staging.Deleted .Working.Added .Working.Modified .Working.Deleted }}3{{ end }}"
+        foreground: "0"
+        templates_logic: join
+        templates:
+          # host icon, branch (or #tag, @commit), and the remote branch if named differently
+          - >-
+            {{ $ref := .Ref }}{{ if gt (len $ref) 32 }}{{ $ref = printf "%s…%s" (trunc 12 $ref) (trunc -12 $ref) }}{{ end -}}
+            {{ " on " }}{{ if .UpstreamGone }}{{ "\uF1D3" }}{{ else }}{{ .UpstreamIcon }}{{ end }}{{ "  " -}}
+            {{ if not .Detached }}{{ "\uF126 " }}{{ $ref }}{{ else if eq .Ref .ShortHash }}<7>@</>{{ trunc 8 .Hash }}{{ else }}<7>#</>{{ $ref }}{{ end -}}
+            {{ $remote := replaceP "^[^/]+/" .Upstream "" }}{{ if and (not .UpstreamGone) (ne $remote .Ref) }}<7>:</>{{ $remote }}{{ end }}{{ " " }}
+          - "{{ if matchP \"(^|[^[:alnum:]])(wip|WIP)([^[:alnum:]]|$)\" .Commit.Subject }}wip {{ end }}"
+          - "{{ if or .Behind .Ahead }}{{ if .Behind }}⇣{{ .Behind }}{{ end }}{{ if .Ahead }}⇡{{ .Ahead }}{{ end }} {{ end }}"
+          - "{{ if .StashCount }}*{{ .StashCount }} {{ end }}"
+          - "<1>{{ if .Rebase }}rebase{{ if .Rebase.Onto }}-i{{ end }} {{ .Rebase.Current }}/{{ .Rebase.Total }} {{ else if .CherryPick }}cherry {{ else if .Revert }}revert {{ else if .Merge }}merge {{ end }}</>"
+          - "{{ $n := max .Working.Unmerged .Staging.Unmerged }}{{ if $n }}<1>~{{ $n }}</> {{ end }}"
+          - "{{ $n := add .Staging.Added .Staging.Modified .Staging.Deleted }}{{ if $n }}+{{ $n }} {{ end }}"
+          - "{{ $n := add .Working.Added .Working.Modified .Working.Deleted }}{{ if $n }}!{{ $n }} {{ end }}"
+          - "{{ if .Working.Untracked }}?{{ .Working.Untracked }} {{ end }}"
+        options:
+          github_icon: "\uF113"
+          gitlab_icon: "\uF296"
+          bitbucket_icon: "\uE703"
+          git_icon: "\uF1D3"
+          resolve_rebase_target: false
+
+  # Line 1, right
+  # Separators: \uE0B2 is the filled arrow, \uE0B3 the thin one between equal backgrounds.
+  - type: prompt
+    alignment: right
+    overflow: hide
+    leading_diamond: "░▒▓"
+    segments:
+      - type: status
+        style: diamond
+        background: "0"
+        background_templates:
+          - "{{ if .Code }}1{{ end }}"
+        foreground: "2"
+        foreground_templates:
+          - "{{ if .Code }}3{{ end }}"
+        template: " {{ if gt .Code 128 }}{{ reason .Code | replace \"SIGIOT\" \"ABRT\" | trimPrefix \"SIG\" }} ✘{{ else if .Code }}{{ .Code }} ✘{{ else if .Error }}{{ .String }} ✔{{ else }}✔{{ end }} "
+        options:
+          always_enabled: true
+
+      - type: executiontime
+        alias: Duration
+        style: diamond
+        leading_diamond: &arrow "<background,parentBackground>\uE0B2</>"
+        background: "3"
+        foreground: "0"
+        template: " took {{ secondsRound (div (add .Ms 500) 1000) }} \uF252  "
+        options:
+          threshold: 3000
+
+      - type: text
+        alias: Jobs
+        style: plain
+        background: "0"
+        foreground: "6"
+        template: "{{ if .Jobs }}{{ if or .Code (.Segments.Contains \"Duration\") }}<background,parentBackground>\uE0B2</>{{ else }}\uE0B3{{ end }} \uF013  {{ end }}"
+
+      - type: text
+        alias: Direnv
+        style: plain
+        background: "0"
+        foreground: "3"
+        template: "{{ if .Env.DIRENV_DIR }}{{ if and (not .Jobs) (or .Code (.Segments.Contains \"Duration\")) }}<background,parentBackground>\uE0B2</>{{ else }}\uE0B3{{ end }} ▼ {{ end }}"
+
+      - type: python
+        style: diamond
+        leading_diamond: *arrow
+        background: "4"
+        foreground: "0"
+        template: " {{ .Venv }} \uE73C  "
+        options:
+          display_mode: environment
+          home_enabled: true
+          tooling: [] # don't run python just to get its version
+          default_venv_names: [.venv, venv, env, virtualenv] # show the parent folder's name instead
+
+      - type: text
+        alias: Context
+        style: plain
+        background: "0"
+        foreground: "3"
+        foreground_templates:
+          - "{{ if .Root }}1{{ end }}"
+        template: "{{ if or .Root .Env.SSH_CONNECTION .Env.SSH_TTY }}{{ if or (.Segments.Contains \"Python\") (and (not .Jobs) (not .Env.DIRENV_DIR) (or .Code (.Segments.Contains \"Duration\"))) }}<background,parentBackground>\uE0B2</>{{ else }}\uE0B3{{ end }} with {{ .UserName }}@{{ .HostName }} {{ end }}"
+
+      - type: text
+        alias: Vim
+        style: diamond
+        leading_diamond: *arrow
+        background: "2"
+        foreground: "0"
+        template: "{{ if .Env.VIMRUNTIME }} \uE62B {{ end }}"
+
+      - type: text
+        alias: Nix
+        style: plain
+        background: "4"
+        foreground: "0"
+        template: "{{ if .Env.IN_NIX_SHELL }}{{ if and (.Segments.Contains \"Python\") (not (.Segments.Contains \"Context\")) (not .Env.VIMRUNTIME) }}\uE0B3{{ else }}<background,parentBackground>\uE0B2</>{{ end }} {{ .Env.IN_NIX_SHELL }} \uF313  {{ end }}"
+
+      - type: time
+        style: diamond
+        leading_diamond: *arrow
+        trailing_diamond: "\uE0B4"
+        background: "7"
+        foreground: "0"
+        template: " at {{ .CurrentDate | date .Format }} \uF017  "
+
+      - type: text
+        style: plain
+        foreground: "244"
+        template: "─╮ "
+
+  # Line 2
+  - type: prompt
+    alignment: left
+    newline: true
+    segments:
+      - type: text
+        style: plain
+        foreground: "244"
+        template: "╰─ "
+
+  - type: rprompt
+    segments:
+      - type: text
+        style: plain
+        foreground: "244"
+        template: "─╯ "
+
+transient_prompt:
+  template: "❯ "
+  background: transparent
+  foreground: "76"
+  foreground_templates:
+    - "{{ if .Code }}196{{ end }}"
+
+secondary_prompt:
+  template: "> "
+  background: transparent
+  foreground: default

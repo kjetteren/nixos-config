@@ -18,7 +18,7 @@ A modular, Flake-powered NixOS configuration featuring Secure Boot (Lanzaboote),
 * **NVIDIA**: Open kernel module with Prime offload (desktop on the AMD iGPU, NVIDIA dGPU on demand via `nvidia-offload`), fine-grained power management, Dynamic Boost, and VA-API hardware decode.
 * **Gaming**: **Steam** with Proton-GE and `protontricks`, plus a **Console Mode** login session that runs Steam's Deck UI in gamescope (see [below](#-console-mode)); the **Epic Games Launcher** from [epic-games-launcher-flake](https://github.com/kjetteren/epic-games-launcher-flake); **Sober** (Roblox) as a Flatpak via `nix-flatpak`, offloaded to the NVIDIA dGPU; Xbox controller drivers (`xone`, `xpadneo`).
 * **Android**: **Waydroid** (nftables backend) with `waydroid_script` and `waydroid-helper`, plus an Azur Lane launcher with waydroid-helper's Key Mapper (see [below](#-waydroid--azur-lane)).
-* **Shell Environment**: **Zsh** with Powerlevel10k, syntax highlighting, and modern CLI tools (`eza`, `bat`, `fzf`).
+* **Shell Environment**: **Zsh** with Oh My Posh, syntax highlighting, and modern CLI tools (`eza`, `bat`, `fzf`).
 * **Development**: **Zed** with `nixd` (formatting with `nixfmt`), `rust-analyzer`, `clangd`, `pyright`, and `taplo`, plus Claude Code as an agent via `claude-agent-acp`; **LazyVim** via `lazyvim-nix`; `direnv` + `nix-direnv` for per-project shells.
 * **Claude Desktop**: With Cowork support, which runs its tasks in a QEMU/KVM virtual machine (`kvm` group + `vhost_vsock`).
 
@@ -56,7 +56,7 @@ A modular, Flake-powered NixOS configuration featuring Secure Boot (Lanzaboote),
         ├── theme.nix           # GTK theme and cursor configuration
         ├── thunar.nix          # Thunar preferences
         ├── zed.nix             # Zed editor settings and language servers
-        ├── p10k.zsh            # Powerlevel10k theme configuration
+        ├── oh-my-posh.yaml     # Oh My Posh prompt, in the style of Powerlevel10k
         └── icon.png            # User profile picture
 ```
 

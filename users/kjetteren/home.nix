@@ -16,8 +16,6 @@
   home.stateVersion = "25.11";
   programs.home-manager.enable = true;
 
-  home.file.".p10k.zsh".source = ./p10k.zsh;
-
   fonts.fontconfig.enable = true;
 
   programs.lazyvim = {
