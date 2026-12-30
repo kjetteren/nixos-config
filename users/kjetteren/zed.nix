@@ -38,8 +38,11 @@
         };
         "Antigravity" = {
           type = "custom";
-          command = lib.getExe pkgs.antigravity-acp;
-          args = [ "--uid=" ];
+          command = lib.getExe pkgs.antigravity-cli;
+          args = [
+            "acp"
+            "--process-per-session"
+          ];
           env = { };
         };
       };
