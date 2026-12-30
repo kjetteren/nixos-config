@@ -33,14 +33,14 @@ A modular, Flake-powered NixOS configuration featuring Secure Boot (Lanzaboote),
 │       ├── default.nix         # Main system configuration
 │       └── hardware.nix        # Auto-generated hardware configuration
 ├── modules/                    # Reusable system modules
-│   ├── asus.nix                # asusd and a 60% battery charge limit
+│   ├── asus.nix                # asusd, power-profiles-daemon, and a 60% battery charge limit
 │   ├── boot.nix                # Lanzaboote, CachyOS kernel, Plymouth, and LUKS
 │   ├── claude.nix              # Claude Desktop with Cowork (KVM + vhost_vsock)
 │   ├── desktop.nix             # Hyprland, Thunar, PipeWire, Bluetooth, gphoto2, and fonts
 │   ├── gaming.nix              # Steam, Console Mode session, Epic Games Launcher, and controller drivers
 │   ├── nix.nix                 # Nix settings, binary caches, and GC
 │   ├── nvidia.nix              # NVIDIA driver, Prime offload, and Dynamic Boost
-│   ├── obs.nix                 # OBS Studio with CUDA support
+│   ├── obs.nix                 # OBS Studio with a virtual camera and plugins
 │   ├── sddm.nix                # SilentSDDM greeter, with your cursor and Hyprland preselected
 │   ├── user.nix                # User account, Home Manager link, and programs
 │   ├── waydroid.nix            # Waydroid (nftables) and waydroid_script
