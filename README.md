@@ -89,7 +89,7 @@ This configuration uses 1Password for SSH authentication and Git signing.
 
 ## 🔒 TPM2 + LUKS Sealing
 
-After any rebuild that updates the kernel or boot files, the TPM PIN slot must be resealed or it will reject your PIN on next boot. The activation script will warn you when this is needed.
+If the PIN stops working after a BIOS update or a Secure Boot key change, unlock with the LUKS passphrase, then reseal the PIN slot. Kernel updates don't affect it.
 
 ```bash
 nix-seal

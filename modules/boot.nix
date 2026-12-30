@@ -43,22 +43,4 @@
     allowDiscards = true;
   };
   boot.resumeDevice = "/dev/mapper/vg0-swap";
-
-  system.activationScripts.tpm-warn = {
-    supportsDryActivation = true;
-    text = ''
-      # Compare the booted kernel path with the newly built kernel path
-      if [ -e /run/booted-system/kernel ] && [ -e /run/current-system/kernel ]; then
-        if [ "$(readlink /run/booted-system/kernel)" != "$(readlink /run/current-system/kernel)" ]; then
-          echo -e "\033[1;33m"
-          echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-          echo "   WARNING: KERNEL/BOOT FILES UPDATED"
-          echo "   Your TPM PIN will NOT work on the next reboot."
-          echo "   Please run 'nix-seal' NOW to update your PIN slot."
-          echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-          echo -e "\033[0m"
-        fi
-      fi
-    '';
-  };
 }
