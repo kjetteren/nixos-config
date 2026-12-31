@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ config, lib, ... }:
 {
   wayland.windowManager.hyprland = {
     enable = true;
@@ -287,6 +287,7 @@
   programs.caelestia = {
     enable = true;
     cli.enable = true;
+    systemd.environment = [ "QS_ICON_THEME=${config.gtk.iconTheme.name}" ];
     settings = {
       appearance.transparency.enabled = false;
       background = {

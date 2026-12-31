@@ -62,10 +62,6 @@
     grimblast
     hyprpicker
 
-    # Icons
-    hicolor-icon-theme
-    papirus-icon-theme
-
     # TPM sync check
     (writeShellApplication {
       name = "nix-seal";
