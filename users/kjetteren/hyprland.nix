@@ -354,6 +354,10 @@
         };
       };
       dashboard.showClockSeconds = true;
+      general.apps.terminal = [
+        "alacritty"
+        "-e"
+      ];
       general.idle = {
         inhibitWhenAudio = true;
         lockBeforeSleep = true;
