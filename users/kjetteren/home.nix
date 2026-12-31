@@ -21,15 +21,39 @@
   programs.lazyvim = {
     enable = true;
     extras = {
-      lang.nix.enable = true;
+      lang.nix = {
+        enable = true;
+        installDependencies = true;
+        # Use the flake inputs already on disk instead of asking to fetch the rest
+        config = ''
+          return {
+            "neovim/nvim-lspconfig",
+            opts = {
+              servers = {
+                nil_ls = {
+                  settings = { ["nil"] = { nix = { flake = { autoArchive = false } } } },
+                },
+              },
+            },
+          }
+        '';
+      };
       lang.python = {
         enable = true;
         installDependencies = true;
       };
-      lang.clangd.enable = true;
+      lang.clangd = {
+        enable = true;
+        installDependencies = true;
+      };
       editor.telescope.enable = true;
       editor.harpoon2.enable = true;
     };
+  };
+
+  programs.neovim = {
+    viAlias = true;
+    vimAlias = true;
   };
 
   services.hyprpolkitagent.enable = true;
