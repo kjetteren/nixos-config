@@ -48,6 +48,7 @@ A modular, Flake-powered NixOS configuration featuring Secure Boot (Lanzaboote),
 └── users/
     └── kjetteren/
         ├── clipboard/          # Clipboard history: cliphist + rofi picker (Super+V)
+        ├── fastfetch/          # System info for new terminals, in caelestia's colours
         ├── flatpak.nix         # Declarative Flatpak management (nix-flatpak)
         ├── home.nix            # Home Manager entry point and user services
         ├── hyprland.nix        # Hyprland config, keybinds, and caelestia integration

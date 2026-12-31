@@ -7,6 +7,7 @@
 {
   imports = [
     ./clipboard
+    ./fastfetch
     ./flatpak.nix
     ./hyprland.nix
     ./packages.nix

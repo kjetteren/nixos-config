@@ -11,7 +11,6 @@
     bat
     btop
     eza
-    fastfetch
     fd
     fzf
     gcc
