@@ -27,7 +27,7 @@
   # TTY & Locale
   console = {
     earlySetup = true;
-    font = "Lat2-Terminus16";
+    font = "ter-v16n";
     packages = with pkgs; [ terminus_font ];
     useXkbConfig = true; # Inherits layout and options from services.xserver.xkb
   };
