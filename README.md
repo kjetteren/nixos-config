@@ -16,7 +16,7 @@ A modular, Flake-powered NixOS configuration featuring Secure Boot (Lanzaboote),
     * **Clipboard**: `cliphist` history with a caelestia-styled rofi picker on Super+V.
     * **File Manager**: **Thunar** with archive support, thumbnails, and `gvfs`.
 * **NVIDIA**: Open kernel module with Prime offload (desktop on the AMD iGPU, NVIDIA dGPU on demand via `nvidia-offload`), fine-grained power management, Dynamic Boost, and VA-API hardware decode.
-* **Gaming**: **Steam** with Proton-GE and `protontricks`, plus a **Console Mode** login session that runs Steam's Deck UI in gamescope (see [below](#-console-mode)); the **Epic Games Launcher** from [epic-games-launcher-flake](https://github.com/kjetteren/epic-games-launcher-flake); **Sober** (Roblox) as a Flatpak via `nix-flatpak`, offloaded to the NVIDIA dGPU; Xbox controller drivers (`xone`, `xpadneo`).
+* **Gaming**: **Steam** with Proton-GE and `protontricks`, plus a **Console Mode** login session that runs Steam's Deck UI in gamescope (see [below](#-console-mode)); the **Epic Games Launcher**; **Sober** (Roblox) as a Flatpak via `nix-flatpak`, offloaded to the NVIDIA dGPU; Xbox controller drivers (`xone`, `xpadneo`).
 * **Android**: **Waydroid** (nftables backend) with `waydroid_script` and `waydroid-helper`, plus an Azur Lane launcher with waydroid-helper's Key Mapper (see [below](#-waydroid--azur-lane)).
 * **Shell Environment**: **Zsh** with Oh My Posh, syntax highlighting, and modern CLI tools (`eza`, `bat`, `fzf`).
 * **Development**: **Zed** with `nixd` (formatting with `nixfmt`), `rust-analyzer`, `clangd`, `pyright`, `ruff`, and `taplo`, plus Claude Code as an agent via `claude-agent-acp`; **LazyVim** via `lazyvim-nix`; `direnv` + `nix-direnv` for per-project shells.
@@ -74,10 +74,26 @@ sudo sbctl create-keys
 
 ```bash
 git clone git@github.com:kjetteren/nixos-config.git /tmp/nixos-config
-sudo cp -r /tmp/nixos-config/* /etc/nixos/
+sudo cp -r /tmp/nixos-config/. /etc/nixos/
 cd /etc/nixos
 sudo nixos-rebuild switch --flake .#nixos
 ```
+
+**3. Enroll the Secure Boot Keys**
+
+Check that the boot files are signed. Only the kernels in `/boot/EFI/nixos` should be listed as not signed:
+
+```bash
+sudo sbctl verify
+```
+
+Reboot into the firmware settings and put Secure Boot in Setup Mode ([lanzaboote's guide](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/getting-started/enable-secure-boot.md) shows how). Then start NixOS again and enroll the keys. `--microsoft` also keeps Microsoft's keys, which some hardware needs to boot:
+
+```bash
+sudo sbctl enroll-keys --microsoft
+```
+
+Reboot and check that `bootctl status` says `Secure Boot: enabled (user)`. Then run `nix-seal` to set up the TPM2 PIN (see [below](#-tpm2--luks-sealing)).
 
 ## 🔑 1Password & SSH Agent
 
