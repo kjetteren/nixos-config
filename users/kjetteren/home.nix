@@ -1,4 +1,10 @@
-{ pkgs, inputs, ... }: {
+{
+  pkgs,
+  inputs,
+  osConfig,
+  ...
+}:
+{
   imports = [
     ./clipboard
     ./flatpak.nix
@@ -143,7 +149,7 @@
     enable = true;
     settings = {
       gpg.format = "ssh";
-      "gpg \"ssh\"".program = "${pkgs._1password-gui}/bin/op-ssh-sign";
+      "gpg \"ssh\"".program = "${osConfig.programs._1password-gui.package}/bin/op-ssh-sign";
       commit.gpgsign = true;
       user.signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDLQs6d0wZWg/B+31QFzHEuVTeYIpfbeiWOWHj+JzqDn";
     };
