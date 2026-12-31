@@ -22,6 +22,7 @@
     });
   '';
   services.gnome.gnome-keyring.enable = true;
+  services.gnome.gcr-ssh-agent.enable = false; # 1Password is the SSH agent
   hardware.i2c.enable = true;
 
   # Programs

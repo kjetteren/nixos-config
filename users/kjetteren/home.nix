@@ -64,6 +64,7 @@
   home.sessionVariables = {
     AQ_DRM_DEVICES = "/dev/dri/amd-card";
     LIBVA_DRIVER_NAME = "radeonsi";
+    SSH_AUTH_SOCK = "$HOME/.1password/agent.sock";
   };
 
   systemd.user.services.protonvpn-autostart = {
