@@ -187,48 +187,62 @@
           _args = [
             "XF86MonBrightnessUp"
             (lib.generators.mkLuaInline ''hl.dsp.exec_cmd("brightnessctl -q s +10%")'')
+            {
+              locked = true;
+              repeating = true;
+            }
           ];
         }
         {
           _args = [
             "XF86MonBrightnessDown"
             (lib.generators.mkLuaInline ''hl.dsp.exec_cmd("brightnessctl -q s 10%-")'')
+            {
+              locked = true;
+              repeating = true;
+            }
           ];
         }
         {
           _args = [
             "XF86AudioMute"
             (lib.generators.mkLuaInline ''hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")'')
+            { locked = true; }
           ];
         }
         {
           _args = [
             "XF86AudioMicMute"
             (lib.generators.mkLuaInline ''hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle")'')
+            { locked = true; }
           ];
         }
         {
           _args = [
             "XF86AudioPlay"
             (lib.generators.mkLuaInline ''hl.dsp.exec_cmd("playerctl play-pause")'')
+            { locked = true; }
           ];
         }
         {
           _args = [
             "XF86AudioPause"
             (lib.generators.mkLuaInline ''hl.dsp.exec_cmd("playerctl pause")'')
+            { locked = true; }
           ];
         }
         {
           _args = [
             "XF86AudioNext"
             (lib.generators.mkLuaInline ''hl.dsp.exec_cmd("playerctl next")'')
+            { locked = true; }
           ];
         }
         {
           _args = [
             "XF86AudioPrev"
             (lib.generators.mkLuaInline ''hl.dsp.exec_cmd("playerctl previous")'')
+            { locked = true; }
           ];
         }
       ]
