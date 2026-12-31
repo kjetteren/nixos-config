@@ -66,11 +66,7 @@
 
   home.sessionVariables = {
     AQ_DRM_DEVICES = "/dev/dri/amd-card";
-    NVD_BACKEND = "direct";
     LIBVA_DRIVER_NAME = "radeonsi";
-    ELECTRON_OZONE_PLATFORM_HINT = "auto";
-    HYPRCURSOR_THEME = "Bibata-Modern-Classic";
-    HYPRCURSOR_SIZE = "24";
   };
 
   systemd.user.services.protonvpn-autostart = {

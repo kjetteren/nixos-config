@@ -11,7 +11,6 @@
   };
 
   programs.zsh.enable = true;
-  programs.zsh.histSize = 10000;
 
   security.polkit.enable = true;
   security.polkit.extraConfig = ''
@@ -24,7 +23,6 @@
     });
   '';
   services.gnome.gnome-keyring.enable = true;
-  security.pam.services.sddm.enableGnomeKeyring = true;
   hardware.i2c.enable = true;
 
   # Programs

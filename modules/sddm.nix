@@ -1,6 +1,5 @@
 {
   config,
-  pkgs,
   inputs,
   ...
 }:
@@ -15,14 +14,11 @@ in
     defaultSession = "hyprland-uwsm";
     sddm = {
       enable = true;
-      extraPackages = [ pkgs.kdePackages.qtvirtualkeyboard ];
-      settings.General.InputMethod = "qtvirtualkeyboard";
       settings.Users.RememberLastSession = false;
       settings.Theme = {
         CursorTheme = cursor.name;
         CursorSize = cursor.size;
       };
-      wayland.enable = true;
     };
   };
 
@@ -31,12 +27,6 @@ in
     theme = "nord";
     profileIcons = {
       kjetteren = ../users/kjetteren/icon.png;
-    };
-    settings = {
-      "General" = {
-        DisplayServer = "wayland";
-        GreeterEnvironment = "QT_WAYLAND_SHELL_INTEGRATION=layer-shell";
-      };
     };
   };
 }

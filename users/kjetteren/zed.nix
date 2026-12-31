@@ -48,23 +48,7 @@
         };
       };
       lsp = {
-        rust-analyzer = {
-          binary = {
-            path_lookup = true;
-          };
-        };
-        clangd = {
-          binary = {
-            path_lookup = true;
-          };
-        };
-        pyright = {
-          binary = {
-            path_lookup = true;
-          };
-        };
         nixd = {
-          binary.path_lookup = true;
           settings.formatting.command = [ "nixfmt" ];
         };
         package-version-server = {
