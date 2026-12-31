@@ -7,6 +7,7 @@
   programs.zsh = {
     enable = true;
     dotDir = "${config.xdg.configHome}/zsh";
+    completionInit = ""; # the system-wide zsh setup already loads completion
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
     initContent = lib.mkMerge [
