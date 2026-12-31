@@ -12,7 +12,6 @@
 
   programs.zsh.enable = true;
 
-  security.polkit.enable = true;
   security.polkit.extraConfig = ''
     polkit.addRule(function(action, subject) {
       if ((action.id == "org.freedesktop.NetworkManager.settings.modify.system" ||

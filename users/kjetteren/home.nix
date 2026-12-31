@@ -20,9 +20,6 @@
   ];
 
   home.stateVersion = "25.11";
-  programs.home-manager.enable = true;
-
-  fonts.fontconfig.enable = true;
 
   programs.lazyvim = {
     enable = true;

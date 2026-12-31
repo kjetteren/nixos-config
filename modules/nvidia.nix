@@ -1,17 +1,9 @@
 { config, ... }: {
-  services.xserver.videoDrivers = [
-    "amdgpu"
-    "nvidia"
-  ];
+  services.xserver.videoDrivers = [ "nvidia" ];
 
   services.udev.extraRules = ''
     SUBSYSTEM=="drm", KERNEL=="card*", KERNELS=="0000:05:00.0", SYMLINK+="dri/amd-card"
   '';
-
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
-  };
 
   hardware.nvidia = {
     open = true;
