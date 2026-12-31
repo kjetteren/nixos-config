@@ -19,7 +19,7 @@ A modular, Flake-powered NixOS configuration featuring Secure Boot (Lanzaboote),
 * **Gaming**: **Steam** with Proton-GE and `protontricks`, plus a **Console Mode** login session that runs Steam's Deck UI in gamescope (see [below](#-console-mode)); the **Epic Games Launcher** from [epic-games-launcher-flake](https://github.com/kjetteren/epic-games-launcher-flake); **Sober** (Roblox) as a Flatpak via `nix-flatpak`, offloaded to the NVIDIA dGPU; Xbox controller drivers (`xone`, `xpadneo`).
 * **Android**: **Waydroid** (nftables backend) with `waydroid_script` and `waydroid-helper`, plus an Azur Lane launcher with waydroid-helper's Key Mapper (see [below](#-waydroid--azur-lane)).
 * **Shell Environment**: **Zsh** with Oh My Posh, syntax highlighting, and modern CLI tools (`eza`, `bat`, `fzf`).
-* **Development**: **Zed** with `nixd` (formatting with `nixfmt`), `rust-analyzer`, `clangd`, `pyright`, and `taplo`, plus Claude Code as an agent via `claude-agent-acp`; **LazyVim** via `lazyvim-nix`; `direnv` + `nix-direnv` for per-project shells.
+* **Development**: **Zed** with `nixd` (formatting with `nixfmt`), `rust-analyzer`, `clangd`, `pyright`, `ruff`, and `taplo`, plus Claude Code as an agent via `claude-agent-acp`; **LazyVim** via `lazyvim-nix`; `direnv` + `nix-direnv` for per-project shells.
 * **Claude Desktop**: With Cowork support, which runs its tasks in a QEMU/KVM virtual machine (`kvm` group + `vhost_vsock`).
 
 ## 📂 Structure

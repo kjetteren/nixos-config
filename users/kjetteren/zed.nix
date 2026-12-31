@@ -10,6 +10,7 @@
       taplo
       clang-tools
       pyright
+      ruff
       nixfmt
       nixd
       nodejs
@@ -80,7 +81,10 @@
           format_on_save = "on";
         };
         "Python" = {
-          language_servers = [ "pyright" ];
+          language_servers = [
+            "pyright"
+            "ruff"
+          ];
           format_on_save = "on";
         };
         "Nix" = {
