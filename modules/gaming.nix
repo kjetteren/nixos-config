@@ -19,7 +19,7 @@ let
       pkgs.mangohud
     ];
     text = ''
-      args=(--steam --mangoapp --prefer-output '*,eDP-1')
+      args=(--steam --mangoapp --prefer-output eDP-1)
 
       card=$(readlink -f /dev/dri/amd-card || true)
       gpu=/sys/class/drm/''${card##*/}/device

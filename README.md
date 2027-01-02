@@ -133,7 +133,7 @@ The window size, scale, and refresh rate come from the `cage` section of `~/.con
 Pick **Console Mode** from the session menu on the login screen to start Steam's Deck UI full screen in gamescope instead of Hyprland:
 
 * gamescope runs on the AMD iGPU, which drives the displays, while Steam and its games render on the NVIDIA dGPU.
-* An external display takes over from the laptop panel whenever one is plugged in.
+* It uses the laptop's 300 Hz panel. gamescope drives one display at a time, so an external display stays dark until you log out.
 * The performance overlay is in Steam's Quick Access menu.
 * **Power › Switch to Desktop** closes Steam and goes back to the login screen, with Hyprland preselected.
 
